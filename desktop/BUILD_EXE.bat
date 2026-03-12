@@ -2,20 +2,52 @@
 title SimilarScan — Build EXE
 color 0A
 
-echo Installing packages...
-pip install customtkinter pandas rapidfuzz openpyxl xlrd pyinstaller --quiet
+echo Checking for Python...
 
-echo Building EXE...
-pyinstaller --onefile --windowed ^
-  --name "SimilarScan" ^
-  --hidden-import customtkinter ^
-  --hidden-import pandas ^
-  --hidden-import rapidfuzz ^
-  --hidden-import openpyxl ^
-  --hidden-import xlrd ^
-  --collect-all customtkinter ^
-  similarscan.py
+python --version >nul 2>&1
+if %errorlevel% neq 0 (
+echo Python not found. Installing Python 3.11...
+
+```
+set PYTHON_URL=https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe
+set PYTHON_INSTALLER=python_installer.exe
+
+echo Downloading Python...
+powershell -Command "Invoke-WebRequest %PYTHON_URL% -OutFile %PYTHON_INSTALLER%"
+
+echo Installing Python...
+%PYTHON_INSTALLER% /quiet InstallAllUsers=1 PrependPath=1 Include_test=0
+
+echo Cleaning up installer...
+del %PYTHON_INSTALLER%
+
+echo Python installation completed.
+```
+
+)
 
 echo.
-echo Done! Find your EXE in the dist\ folder.
+echo Python detected.
+python --version
+
+echo.
+echo Installing required packages...
+python -m pip install --upgrade pip --quiet
+python -m pip install customtkinter pandas rapidfuzz openpyxl xlrd pyinstaller --quiet
+
+echo.
+echo Building EXE...
+
+python -m PyInstaller --onefile --windowed ^
+--name "SimilarScan" ^
+--hidden-import customtkinter ^
+--hidden-import pandas ^
+--hidden-import rapidfuzz ^
+--hidden-import openpyxl ^
+--hidden-import xlrd ^
+--collect-all customtkinter ^
+similarscan.py
+
+echo.
+echo Done! Your EXE is in the dist\ folder.
 pause
