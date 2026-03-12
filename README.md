@@ -1,51 +1,52 @@
-# SimilarScan - Windows EXE Setup
+# SimilarScan
 
-## What's in this folder
+SimilarScan is an Excel fuzzy duplicate finder, designed to analyze rows in your spreadsheets and identify similar or duplicate entries. It comes in two distinct versions:
 
-| File | Purpose |
-|------|---------|
-| `app.py` | The main Streamlit app |
-| `launcher.py` | Launches Streamlit + opens browser |
-| `similarscan.spec` | PyInstaller build config |
-| `BUILD.bat` | One-click builder — run this! |
+- **Desktop (CustomTkinter)**: A standalone native Windows application with a modern, dark-mode UI. Located in the `desktop\` folder.
+- **Web (Streamlit)**: A browser-based web application with an interactive interface. Located in the `web\` folder.
 
 ---
 
-## How to build the EXE
+## Desktop Version (`desktop\`)
 
-### Requirements
+The desktop version is a lightweight and responsive alternative built using Python's CustomTkinter library.
+
+### How to use directly
+1. Open the `desktop` folder.
+2. Double-click **`SimilarScan.bat`**.
+3. It will automatically check for and install required packages on its first run, then launch the app interface.
+
+### How to build the EXE
+1. Open the `desktop` folder.
+2. Double-click **`BUILD_EXE.bat`**.
+3. Wait a few moments while it installs dependencies and compiles the application.
+4. When done, you will find a standalone executable at `desktop\dist\SimilarScan.exe`. You can share this file with anyone; they won't need Python installed.
+
+---
+
+## Web Version (`web\`)
+
+The web version is a robust interface powered by Streamlit that opens seamlessly in your default web browser.
+
+### How to build the EXE
+1. Open the `web` folder.
+2. Double-click **`BUILD.bat`**.
+3. Wait 2–5 minutes. It will install packages and compile everything using PyInstaller.
+4. When finished, find the executable at `web\dist\SimilarScan.exe`. 
+
+### How to use the Web EXE
+1. Double-click the compiled `SimilarScan.exe`.
+2. A terminal window will open (leave it running).
+3. Your web browser will automatically open to `http://localhost:8501`.
+4. To stop the application, simply close the open terminal window.
+
+---
+
+## Shared Requirements
+
+If you run the apps directly or want to build the executables yourself, you will need:
 - Windows 10 or 11
-- Python 3.9+ installed from https://python.org  
-  ✅ During install, check **"Add Python to PATH"**
+- Python 3.9+ installed from [https://python.org](https://python.org)
+  ✅ *During installation, ensure you check **"Add Python to PATH"**.*
 
-### Steps
-
-1. Put all 4 files in the same folder
-2. Double-click **BUILD.bat**
-3. Wait 2–5 minutes (it installs packages and compiles)
-4. When done, find your EXE at: `dist\SimilarScan.exe`
-
----
-
-## How to use the EXE
-
-1. Double-click `SimilarScan.exe`
-2. A terminal window opens (don't close it)
-3. Your browser opens automatically at `http://localhost:8501`
-4. Upload your Excel file and find duplicates!
-
----
-
-## Tips
-
-- The first launch may take 5–10 seconds
-- Keep the terminal window open while using the app
-- To stop: close the terminal window
-- The EXE is ~150–250 MB (normal for Python apps)
-
----
-
-## Sharing with others
-
-Just copy `dist\SimilarScan.exe` to any Windows PC.  
-No Python installation needed on the other PC.
+*Note: Once built, the .exe files are fully standalone and require no external dependencies or installations.*
